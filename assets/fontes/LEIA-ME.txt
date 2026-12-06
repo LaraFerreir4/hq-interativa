@@ -1,0 +1,7 @@
+Fontes usadas na HQ (hospedadas aqui para funcionar sem internet e sem enviar dados ao Google):
+
+- Bangers, de Vernon Adams. Licença SIL Open Font License 1.1.
+- Comic Neue, de Craig Rozynski. Licença SIL Open Font License 1.1.
+
+Texto da licença: https://openfontlicense.org
+Os arquivos são o subconjunto "latin" (cobre o português do Brasil) baixado do Google Fonts.

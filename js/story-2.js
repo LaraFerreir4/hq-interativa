@@ -53,7 +53,7 @@
   ST.c05_1 = Object.assign([
     CAP('Ato II · Capítulo 5', 'Fora do quadro', 'Maio e junho'),
     SE((s) => conf(s, 'alex') >= 1, P('escada', 'alex', 'alex: Esse blog, o Fora do Quadro. Ninguém sabe que é meu.', 'n: Fotos da escola com textos curtos. Um deles fala de um menino que ouve "anda direito" desde os seis anos.')),
-    SE((s) => conf(s, 'alex') >= 1, P('escada', 'alex:feliz', 'eu: Por que você está me mostrando?', 'alex: Porque no primeiro dia você perguntou das fotos e esperou a resposta.')),
+    SE((s) => conf(s, 'alex') >= 1, P('escada', 'alex:feliz', 'eu: Por que você está me mostrando?', L('alex', 'Porque no primeiro dia você perguntou das fotos e esperou a resposta.', (s) => s.c['1.1'] === 'C'), L('alex', 'Porque, quando todo mundo só queria saber de culpado, você me ouviu.', (s) => s.c['1.1'] !== 'C'))),
     SE((s) => conf(s, 'alex') < 1, P('corredor', '', 'voz: Você encontra o blog Fora do Quadro por um link que a Júlia compartilha. Fotos da escola, textos curtos. Ninguém sabe quem escreve.')),
     P('auditorio', 'alex:feliz', 'loc: Fim de maio.', 'n: Auditório vazio na hora do almoço. Alex ensaia sozinho uma coreografia para Artes, de fones.', 'n: Ele dança bem. Não sabe que alguém está olhando.'),
     P('auditorio', 'rafael:ironico', 'n: Na porta lateral, Rafael filma com o celular. Manda o vídeo para o grupo do time com a legenda "olha o artista".', 'sfx: CLIC'),
@@ -109,7 +109,7 @@
     ESC('2.3', 'O que você diz?', [
       { txt: '"Fica, com condições. Você pede desculpa ao Alex na frente da turma e conta tudo o que sabe do perfil."', ef: { 'confianca.rafael': 2, 'confianca.alex': -1, coesao: 1 }, f: { rafael_no_coletivo: true }, go: 'c06_A' },
       { txt: '"Não. Primeiro você mostra lá fora que mudou. Depois a gente conversa."', ef: { 'confianca.alex': 1, 'confianca.rafael': -1 }, f: { rafael_no_coletivo: false }, go: 'c06_B' },
-      { txt: '"Quem decide é o Alex." E perguntar a ele, na frente de todos.', ef: { 'confianca.alex': 2, coesao: 1 }, fn: (s) => { s.f.rafael_no_coletivo = conf(s, 'alex') >= 2; if (s.f.rafael_no_coletivo) window.HQ.aplicar(s, { 'confianca.rafael': 1 }); }, go: 'c06_C' },
+      { txt: '"Quem decide é o Alex." E perguntar a ele, na frente de todos.', ef: { 'confianca.alex': 2, coesao: 1 }, fn: (s) => { s.f.rafael_no_coletivo = conf(s, 'alex') >= 3; if (s.f.rafael_no_coletivo) window.HQ.aplicar(s, { 'confianca.rafael': 1 }); }, go: 'c06_C' },
     ]),
   ], cap6);
 
@@ -134,7 +134,8 @@
     P('celular', '', 'n: Na mesma semana, o @corredorsabe é denunciado por centenas de contas e sai do ar.', 'n: Volta em três dias com outro nome: @corredorsabe2.'),
     P('quarto', 'luca:triste', 'loc: Julho. Férias.', 'n: A escola fecha. Os conflitos não.', 'n: Luca desenha um autorretrato e rasga. Desenha de novo e guarda.'),
     P('quarto', 'maya:feliz', 'n: Maya planeja o segundo semestre: vinte e três ações. Dorme em cima da lista.'),
-    SE((s) => s.f.alex_apoiado, P('escada', 'alex:feliz', 'n: Alex volta a postar. Uma foto da escada dos fundos: "lugar onde alguém me perguntou o que eu queria".')),
+    SE((s) => s.c['2.2'] === 'C', P('escada', 'alex:feliz', 'n: Alex volta a postar. Uma foto da escada dos fundos: "lugar onde alguém me perguntou o que eu queria".')),
+    SE((s) => s.c['2.2'] === 'A', P('escada', 'alex:feliz', 'n: Alex volta a postar. Uma foto da escada dos fundos: "lugar onde alguém me procurou depois que todo mundo riu".')),
     P('quarto', 'rafael:triste', 'n: Rafael leva bronca do pai por uma nota de Matemática. Fica no quarto ouvindo a porta bater.'),
     P('quarto', 'sofia:preocupado', 'n: Sofia passa mal três manhãs seguidas. Acha que é virose.'),
     P('noite', '', 'voz: Você recebe uma mensagem de um número desconhecido: "vocês tão mexendo onde não deviam."', 'sfx: BZZZ'),

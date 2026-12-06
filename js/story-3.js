@@ -15,7 +15,7 @@
     P('banco_quadra', 'sofia:triste', 'sofia: Eu fiz o teste duas vezes. Positivo duas vezes.'),
     P('banco_quadra', 'sofia:choro', 'sofia: Eu tenho quinze anos e um plano até os vinte e cinco. Agora não tenho plano nem pra semana que vem.', 'eu: Sua mãe sabe?'),
     P('banco_quadra', 'sofia:triste', 'sofia: Contei ontem. Ela chorou, gritou, depois fez janta e sentou do meu lado sem falar nada. Acho que isso quer dizer que ela vai ficar comigo.'),
-    P('banco_quadra', 'sofia:serio', 'sofia: Eu não quero virar "a grávida do 1º A". Você é a única pessoa que eu contei.'),
+    P('banco_quadra', 'sofia:serio', 'sofia: Eu não quero virar "a grávida do 1º A". Você é a única pessoa da escola que eu contei.'),
     P('corredor', 'maya:preocupado', 'voz: Dois dias depois, Maya pega você no corredor.', 'maya: Aconteceu alguma coisa com a Sofia. Você sabe o que é. Ela é minha amiga, eu quero ajudar.'),
     ESC('3.1', 'O que você responde?', [
       { txt: 'Guardar o segredo: "Se tiver alguma coisa, quem conta é ela."', ef: { 'confianca.sofia': 2, 'confianca.maya': -1 }, f: { maya_sabe_gravidez: false }, go: 'c07_A' },
@@ -73,7 +73,7 @@
     ESC('3.2', 'O que você propõe fazer com a planilha?', [
       { txt: 'Levar ao diretor, com a professora Clara, num pedido formal por escrito', ef: { dialogo: 2, reputacao: 1 }, f: { camila_aliada: false, farol_vazado: false }, go: 'c08_A' },
       { txt: 'Procurar Camila primeiro, para entender como o Farol começou', ef: { coesao: 1, 'confianca.alex': 1 }, f: { camila_aliada: true, farol_vazado: false }, go: 'c08_B' },
-      { txt: 'Publicar os prints no perfil do coletivo, para a escola inteira ver', ef: { reputacao: 2, dialogo: -2, 'confianca.luca': -2, 'confianca.sofia': -1 }, f: { farol_vazado: true, camila_aliada: false }, go: 'c08_C' },
+      { txt: 'Publicar os prints no perfil do coletivo, para a escola inteira ver', ef: { reputacao: 2, dialogo: -2, 'confianca.luca': -2, 'confianca.sofia': -1 }, f: { farol_vazado: true, camila_aliada: false, luca_exposto: true }, go: 'c08_C' },
     ]),
   ], cap8);
 
@@ -120,7 +120,7 @@
     P('quadra', 'alex:triste@0.25 bruno:ironico@0.55 caio:feliz@0.82', 'n: Alex fotografa o jogo para o jornal da escola. Quando ele passa na beira da quadra, Bruno puxa um coro: a música do vídeo de maio.', 'n: Metade da arquibancada ri.', 'sfx: LÁ LÁ LÁ!'),
     P('quadra', 'pedro:preocupado@0.3 vinicius:ironico@0.72', 'n: Vinícius olha para Pedro, esperando. Pedro fica parado no meio da quadra, com a bola no pé.'),
     ESC('3.3', 'O que você faz?', [
-      { txt: 'Chamar Pedro no intervalo: "Você não precisa resolver tudo. Só não precisa rir."', ef: { 'confianca.pedro': 2, coesao: 1 }, fn: (s) => { s.f.pedro_do_lado = conf(s, 'pedro') >= 2; }, go: 'c09_A' },
+      { txt: 'Chamar Pedro no intervalo: "Você não precisa resolver tudo. Só não precisa rir."', ef: { 'confianca.pedro': 2, coesao: 1 }, fn: (s) => { s.f.pedro_do_lado = conf(s, 'pedro') >= 3; }, go: 'c09_A' },
       { txt: 'Descer até a beira da quadra e ficar ao lado de Alex até o coro parar', ef: { 'confianca.alex': 2, reputacao: 1, 'confianca.pedro': 1 }, fn: (s) => { s.f.pedro_do_lado = conf(s, 'pedro') >= 3; }, go: 'c09_B' },
       { txt: 'Deixar Pedro resolver sozinho. O time é dele.', ef: { omissao: 1 }, f: { pedro_do_lado: false }, go: 'c09_C' },
     ]),

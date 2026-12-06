@@ -6,17 +6,43 @@
   <title>O Ano em que Aprendemos a Ver | HQ interativa</title>
   <meta name="description" content="HQ interativa sobre gênero, diversidade e participação estudantil. Suas escolhas mudam a história e levam a seis finais diferentes.">
   <meta name="theme-color" content="#23264A">
+  <link rel="canonical" href="https://laraferreir4.github.io/hq-interativa/">
+
+  <!-- Prévia de link (WhatsApp, Instagram, Facebook, X, Telegram...) -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="HQ interativa · Coletivo Pertencer">
+  <meta property="og:title" content="O Ano em que Aprendemos a Ver | HQ interativa">
+  <meta property="og:description" content="Primeiro dia numa escola nova, sete colegas e uma pergunta no quadro: o que a escola não vê? Suas escolhas mudam a história e levam a seis finais.">
+  <meta property="og:url" content="https://laraferreir4.github.io/hq-interativa/">
+  <meta property="og:image" content="https://laraferreir4.github.io/hq-interativa/assets/og-capa.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Capa da HQ interativa O Ano em que Aprendemos a Ver, com os sete personagens principais em quadrinhos.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="O Ano em que Aprendemos a Ver | HQ interativa">
+  <meta name="twitter:description" content="Uma HQ interativa sobre gênero, diversidade e participação estudantil. Seis finais, uma pergunta: o que a escola não vê?">
+  <meta name="twitter:image" content="https://laraferreir4.github.io/hq-interativa/assets/og-capa.png">
+  <meta name="twitter:image:alt" content="Capa da HQ interativa O Ano em que Aprendemos a Ver, com os sete personagens principais em quadrinhos.">
+
+  <!-- aplica fonte e contraste salvos antes de desenhar a página (evita "piscar") -->
+  <script>
+    try {
+      var p = JSON.parse(localStorage.getItem('hq-ano-aprendemos-ver:prefs')) || {};
+      if (p.fonte > 0 && p.fonte < 4) document.documentElement.setAttribute('data-fonte', p.fonte);
+      if (p.contraste) document.documentElement.setAttribute('data-contraste', 'alto');
+    } catch (e) {}
+  </script>
   <link rel="icon" href="assets/icone.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Comic+Neue:ital,wght@0,400;0,700;1,700&display=swap" rel="stylesheet">
+  <link rel="preload" href="assets/fontes/bangers-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
   <a class="pular" href="#principal">Pular para a HQ</a>
 
   <!-- CAPA -->
-  <main id="principal">
+  <main id="principal" tabindex="-1">
     <section id="capa" class="capa" aria-labelledby="titulo">
       <div class="capa-papel">
         <p class="selo">Coletivo Pertencer apresenta</p>
@@ -28,7 +54,12 @@
         <div class="acoes-capa">
           <button type="button" class="btn" id="comecar">Começar a ler</button>
           <button type="button" class="btn sec" id="continuar" hidden>Continuar de onde parei</button>
+          <button type="button" class="btn sec" data-abrir="personagens">Conhecer os personagens</button>
           <button type="button" class="btn link" data-abrir="galeria">Finais encontrados</button>
+        </div>
+        <div class="links-capa">
+          <button type="button" class="btn link" data-abrir="ajustes">Aa Ajustes de leitura</button>
+          <button type="button" class="btn link" data-abrir="apoio">Apoio e contatos</button>
         </div>
         <p class="panfleto-capa">Toda mudança começa quando alguém decide não ficar em silêncio.</p>
       </div>
@@ -39,6 +70,8 @@
       <header class="barra">
         <button type="button" class="icone" id="btn-capa" aria-label="Voltar para a capa">Capa</button>
         <p class="contexto" id="contexto"></p>
+        <button type="button" class="icone" data-abrir="ajustes" aria-label="Ajustes de leitura: tamanho do texto e contraste">Aa</button>
+        <button type="button" class="icone" data-abrir="apoio" aria-label="Apoio e contatos">Apoio</button>
         <button type="button" class="icone" id="btn-reiniciar" aria-label="Recomeçar a história">Recomeçar</button>
         <div class="progresso" id="progresso" role="presentation"></div>
       </header>
@@ -65,11 +98,76 @@
     <button type="button" class="btn" data-fechar>Fechar</button>
   </dialog>
 
+  <!-- PERSONAGENS -->
+  <dialog id="personagens" class="galeria elenco-dlg" aria-labelledby="per-tit">
+    <header class="per-topo">
+      <h2 id="per-tit">Personagens</h2>
+      <button type="button" class="icone" data-fechar aria-label="Fechar personagens">Fechar</button>
+    </header>
+    <div class="abas" role="tablist" aria-label="Grupos de personagens">
+      <button type="button" role="tab" id="aba-sete" aria-controls="painel-per" aria-selected="true" data-aba="sete">Os sete do 1º A</button>
+      <button type="button" role="tab" id="aba-escola" aria-controls="painel-per" aria-selected="false" data-aba="escola" tabindex="-1">A escola</button>
+    </div>
+    <div id="painel-per" class="per-lista" role="tabpanel" tabindex="0"></div>
+  </dialog>
+
+  <!-- AJUSTES DE LEITURA -->
+  <dialog id="ajustes" class="galeria" aria-labelledby="aju-tit">
+    <h2 id="aju-tit">Ajustes de leitura</h2>
+    <div class="ajuste">
+      <p class="aju-rot" id="aju-fonte-rot">Tamanho do texto</p>
+      <div class="aju-fonte" role="group" aria-labelledby="aju-fonte-rot">
+        <button type="button" class="btn sec" id="fonte-menos" aria-label="Diminuir o texto">A−</button>
+        <output id="fonte-nivel" class="aju-nivel" aria-live="polite">100%</output>
+        <button type="button" class="btn sec" id="fonte-mais" aria-label="Aumentar o texto">A+</button>
+      </div>
+    </div>
+    <div class="ajuste">
+      <label class="aju-linha" for="contraste">
+        <span><strong>Alto contraste</strong><br><small>Fundo claro, textos pretos e bordas mais fortes.</small></span>
+        <input type="checkbox" id="contraste" role="switch">
+      </label>
+    </div>
+    <button type="button" class="btn" data-fechar>Pronto</button>
+  </dialog>
+
+  <!-- APOIO E CONTATOS -->
+  <dialog id="apoio" class="galeria apoio-dlg" aria-labelledby="apo-tit">
+    <header class="per-topo">
+      <h2 id="apo-tit">Apoio e contatos</h2>
+      <button type="button" class="icone" data-fechar aria-label="Fechar apoio e contatos">Fechar</button>
+    </header>
+    <div class="apoio-corpo">
+      <p class="apoio-intro">Esta história fala de coisas que acontecem de verdade. Se alguma parte mexeu com você, ou se algo parecido está acontecendo na sua vida, você não precisa passar por isso sozinho ou sozinha. Conversar com alguém de confiança já ajuda.</p>
+      <p class="apoio-urgente"><strong>Em perigo agora?</strong> Ligue <a href="tel:190">190</a> (Polícia) ou <a href="tel:192">192</a> (SAMU). As ligações são gratuitas.</p>
+      <ul class="apoio-lista">
+        <li><a class="tel" href="tel:188">188</a><div><strong>CVV · Centro de Valorização da Vida</strong><p>Apoio emocional e prevenção do suicídio. Gratuito, 24 horas, por telefone e também por chat em cvv.org.br.</p></div></li>
+        <li><a class="tel" href="tel:100">100</a><div><strong>Disque 100 · Direitos Humanos</strong><p>Denúncias de violência e violações de direitos, incluindo discriminação por gênero e identidade de gênero e violência contra crianças e adolescentes. Gratuito, 24 horas, sigiloso.</p></div></li>
+        <li><a class="tel" href="tel:180">180</a><div><strong>Ligue 180 · Central da Mulher</strong><p>Atendimento a mulheres em situação de violência. Gratuito, 24 horas.</p></div></li>
+        <li><span class="tel web">web</span><div><strong>SaferNet Brasil</strong><p>Orientação e canal de ajuda para problemas na internet, como exposição de imagens, cyberbullying e golpes. Acesse safernet.org.br.</p></div></li>
+        <li><span class="tel web">perto</span><div><strong>Conselho Tutelar</strong><p>Defende os direitos de crianças e adolescentes. Há um em cada município. Procure o endereço na prefeitura ou ligue 100.</p></div></li>
+        <li><span class="tel web">perto</span><div><strong>UBS, CRAS e CREAS</strong><p>O posto de saúde (UBS) faz pré-natal e acolhe. O CRAS e o CREAS oferecem apoio social e psicológico, de graça.</p></div></li>
+        <li><span class="tel web">escola</span><div><strong>Na sua escola</strong><p>Professores, coordenação e orientação educacional devem acolher. Se não houver acolhimento, você pode procurar o grêmio, um professor de confiança ou o Conselho Tutelar.</p></div></li>
+      </ul>
+      <p class="apoio-nota">Os números valem para o Brasil e podem mudar. Confirme nos sites oficiais. Este espaço é informativo e não substitui atendimento profissional.</p>
+    </div>
+  </dialog>
+
+  <!-- FICHA "SAIBA MAIS" -->
+  <dialog id="ficha" class="galeria ficha-dlg" aria-labelledby="fic-tit">
+    <header class="per-topo">
+      <h2 id="fic-tit">Saiba mais</h2>
+      <button type="button" class="icone" data-fechar aria-label="Fechar a ficha">Fechar</button>
+    </header>
+    <div class="ficha-corpo" id="ficha-corpo"></div>
+  </dialog>
+
   <div id="debug" class="debug" hidden></div>
   <div id="anuncio" class="sr" aria-live="polite"></div>
 
   <noscript><p class="noscript">Esta HQ precisa de JavaScript ativado no navegador.</p></noscript>
 
+  <script src="js/regras.js"></script>
   <script src="js/cenarios.js"></script>
   <script src="js/art.js"></script>
   <script src="js/story-1.js"></script>
@@ -77,6 +175,8 @@
   <script src="js/story-3.js"></script>
   <script src="js/story-4.js"></script>
   <script src="js/story-5.js"></script>
+  <script src="js/diario.js"></script>
+  <script src="js/fichas.js"></script>
   <script src="js/engine.js"></script>
 </body>
 </html>

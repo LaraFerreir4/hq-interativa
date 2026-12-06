@@ -593,7 +593,10 @@
     // fundo atmosférico desfocado (bokeh de luzes)
     let s = rect(0, 0, W, H, '#262A4F', NO) + `<ellipse cx="400" cy="230" rx="420" ry="300" fill="#3B4280" opacity="0.6" filter="url(#cBlur)"/>`;
     const r = rnd(31); const cs = ['#FFD58A', '#9FD3F0', '#F49AC1', '#FFFFFF'];
-    for (let i = 0; i < 24; i++) s += `<circle cx="${r() * W}" cy="${r() * H}" r="${12 + r() * 40}" fill="${cs[i % 4]}" opacity="${0.08 + r() * 0.18}" filter="url(#cBlurSoft)"/>`;
+    // um único filtro de desfoque para o grupo todo (antes eram 24 filtros, um por círculo)
+    s += '<g filter="url(#cBlurSoft)">';
+    for (let i = 0; i < 24; i++) s += `<circle cx="${r() * W}" cy="${r() * H}" r="${12 + r() * 40}" fill="${cs[i % 4]}" opacity="${0.08 + r() * 0.18}"/>`;
+    s += '</g>';
     s += atmosfera('escuro');
     return s;
   };

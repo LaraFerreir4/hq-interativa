@@ -138,9 +138,18 @@
   ], cap1);
 
   ST.c01_2 = Object.assign([
-    P('sala', 'maya:feliz@0.3 sofia:feliz@0.7', 'voz: Cada um apresenta o seu par.', 'maya: Ela tem um plano até os vinte e cinco. Eu não tenho plano nem pra sexta.'),
-    P('sala', 'pedro:feliz@0.3 helena@0.7', 'pedro: Ela fez o exercício enquanto conversava comigo. E acertou.'),
-    P('sala', 'alex@0.3 luca:surpreso@0.7', 'alex: Ele desenha melhor do que qualquer pessoa que eu conheço. E não quer que ninguém saiba.', 'n: Luca fica vermelho.', 'alex: ...Desculpa.'),
+    P('sala', '', 'voz: Cada um apresenta o seu par. Você começa.'),
+    SE((s) => s.c['1.1'] === 'A', P('sala', 'luca:preocupado', 'eu: Esse é o Luca. Ele desenha. É só isso que ele quis que eu dissesse.', 'luca: Obrigado.')),
+    SE((s) => s.c['1.1'] === 'B', P('sala', 'maya:feliz', 'eu: A Maya inventou um coletivo e escolheu o nome. Ela acha brega.', 'maya: Eu achava. Agora é oficial.')),
+    SE((s) => s.c['1.1'] === 'C', P('sala', 'alex', 'eu: O Alex fotografa o que ninguém olha. Mural descascando, fila da cantina.', 'alex: ...Guardo.')),
+    SE((s) => s.c['1.1'] === 'D', P('sala', 'helena:serio', 'eu: A Helena faz duas coisas ao mesmo tempo, para ninguém dizer que ela fez pela metade.', 'helena: Alguém ouviu.')),
+    SE((s) => s.c['1.1'] === 'E', P('sala', 'pedro:preocupado', 'eu: O Pedro se dá bem com todo mundo. Até o dia em que tiver que escolher um lado.')),
+    SE((s) => s.c['1.1'] === 'F', P('sala', 'sofia:feliz', 'eu: A Sofia tem um plano até os vinte e cinco: Enfermagem.', 'sofia: E você ainda não tem o seu. Vai ter.')),
+    SE((s) => s.c['1.1'] === 'G', P('sala', 'rafael:ironico', 'eu: O Rafael é um livro aberto. Pelo menos foi o que ele disse.', 'rafael: Eu falei isso?')),
+    // os outros pares: quem já foi apresentado pelo leitor fica de fora
+    SE((s) => s.c['1.1'] !== 'B' && s.c['1.1'] !== 'F', P('sala', 'maya:feliz@0.3 sofia:feliz@0.7', 'maya: Ela tem um plano até os vinte e cinco. Eu não tenho plano nem pra sexta.')),
+    SE((s) => s.c['1.1'] !== 'D' && s.c['1.1'] !== 'E', P('sala', 'pedro:feliz@0.3 helena@0.7', 'pedro: Ela fez o exercício enquanto conversava comigo. E acertou.')),
+    SE((s) => s.c['1.1'] !== 'A' && s.c['1.1'] !== 'C', P('sala', 'alex@0.3 luca:surpreso@0.7', 'alex: Ele desenha melhor do que qualquer pessoa que eu conheço. E não quer que ninguém saiba.', 'n: Luca fica vermelho.', 'alex: ...Desculpa.')),
     SE((s) => s.c['1.1'] === 'G', P('sala', 'rafael:feliz', 'rafael: Essa pessoa me perguntou do meu pai. Ninguém pergunta do meu pai. Respeito.')),
     SE((s) => s.c['1.1'] !== 'G', P('sala', 'rafael:ironico clara:serio@0.8', 'rafael: Meu par é gente boa. Meio quieto, mas a gente dá um jeito nele.', 'n: Algumas risadas. Clara olha para Rafael por um tempo, sem dizer nada.')),
     P('sala', 'clara:preocupado', 'n: No fim da aula, Clara recolhe as folhas. Na de Luca há um quebra-cabeça desenhado, com uma peça vazia no meio.', 'clara~: Espero que eles achem essa peça antes que alguém desista de procurar.'),

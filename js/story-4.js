@@ -28,7 +28,7 @@
   ], cap10);
 
   ST.c10_A = Object.assign([
-    P('coordenacao', 'helena:serio@0.25 beatriz:surpreso@0.75', 'helena: Lei 6.202, de 1975. A partir do oitavo mês de gestação, durante três meses, a estudante tem direito a exercícios em casa.', 'helena: E a fazer as provas finais.'),
+    P('coordenacao', 'helena:serio@0.25 beatriz:surpreso@0.75', 'helena: Lei 6.202, de 1975. A partir do oitavo mês de gestação, durante três meses, a estudante tem direito a exercícios em casa.', 'helena: E a ser avaliada com trabalhos feitos em casa.'),
     P('coordenacao', 'clara:serio@0.3 beatriz:preocupado@0.75', 'clara: A Sofia não precisa trancar nada, Beatriz. Ela precisa de um plano de estudos para fevereiro, março e abril.', 'beatriz: Eu não estava propondo nada ilegal.'),
     P('coordenacao', 'rosa:serio@0.3 sofia:feliz@0.72', 'rosa: A senhora estava propondo que ela desistisse.', 'voz: Sofia assina o plano de estudos domiciliares. Na saída, segura sua mão por um segundo.'),
     GO('c10_pos'),
@@ -120,7 +120,9 @@
 
   /* ---------- CAPÍTULO 12 — O telão ---------- */
   const cap12 = { cap: 'Capítulo 12 · O telão' };
-  const expoe = (s) => s.c['5.1'] === 'C' || (s.c['5.1'] === 'B' && s.f._coesao_antes < 5) || (s.c['4.2'] !== 'A' && conf(s, 'luca') <= 0);
+  // A linha de Luca aparece no telão só se a projeção correr até ele (a linha 7):
+  // sem reação (C) ela corre inteira; no palco (B) depende da força do grupo; cortar a projeção (A) para antes dele.
+  const expoe = (s) => s.c['5.1'] === 'C' || (s.c['5.1'] === 'B' && s.f._coesao_antes < 5);
   ST.c12_1 = Object.assign([
     CAP('Ato V · Capítulo 12', 'O telão', 'Novembro, mesma noite'),
     PB('telao', 'ALEX: COMPORTAMENTO INCOMPATÍVEL COM O GÊNERO', 'alex:choro@0.3 luca:surpreso@0.72', 'n: A primeira linha da tabela é a de Alex, em letras de um metro.', 'n: Luca, na quinta fileira, conta as linhas que faltam até a dele. São seis.'),
@@ -154,10 +156,12 @@
   ], cap12);
 
   ST.c12_luca = Object.assign([
-    FN((s) => { s.f.luca_exposto = !!expoe(s); }),
-    SE((s) => !s.f.luca_exposto, P('auditorio', 'luca:preocupado', 'n: A linha de Luca não chega a aparecer. Ele continua sentado, as mãos tremendo no colo.', 'luca: Ainda é meu. Ainda sou eu que vou contar, se eu quiser.')),
-    SE((s) => s.f.luca_exposto, PB('telao', 'LUCA: NOME DE REGISTRO DIVERGENTE', 'luca:choro', 'n: A linha de Luca aparece. Ao lado, o nome de registro, sem cobertura nenhuma.', 'n: Luca levanta e sai antes da linha terminar de carregar.')),
-    SE((s) => s.f.luca_exposto, P('escada', 'luca:choro', 'voz: Você o encontra no banheiro dos fundos, sentado no chão. Ele não quer falar.', 'voz: Você senta do lado e fica até o festival acabar.')),
+    // _luca_telao: a linha dele apareceu no telão agora. luca_exposto: a identidade dele foi exposta contra a vontade (aqui ou antes, no capítulo 8).
+    FN((s) => { s.f._luca_telao = !!expoe(s); if (s.f._luca_telao) s.f.luca_exposto = true; }),
+    SE((s) => !s.f._luca_telao && !s.f.luca_exposto, P('auditorio', 'luca:preocupado', 'n: A linha de Luca não chega a aparecer. Ele continua sentado, as mãos tremendo no colo.', 'luca: Ainda é meu. Ainda sou eu que vou contar, se eu quiser.')),
+    SE((s) => !s.f._luca_telao && s.f.luca_exposto, P('auditorio', 'luca:serio', 'n: A linha de Luca não chega a aparecer. Ele continua sentado, as mãos tremendo no colo.', 'luca: Eles já sabem. Pelo menos não foi ali, na frente de todo mundo.')),
+    SE((s) => s.f._luca_telao, PB('telao', 'LUCA: NOME DE REGISTRO DIVERGENTE', 'luca:choro', 'n: A linha de Luca aparece. Ao lado, o nome de registro, sem cobertura nenhuma.', 'n: Luca levanta e sai antes da linha terminar de carregar.')),
+    SE((s) => s.f._luca_telao, P('escada', 'luca:choro', 'voz: Você o encontra no banheiro dos fundos, sentado no chão. Ele não quer falar.', 'voz: Você senta do lado e fica até o festival acabar.')),
     P('corredor', 'vinicius:bravo@0.3 rafael:preocupado@0.72', 'n: Vinícius sai pela porta dos fundos da cabine. No corredor escuro, encontra Rafael.', L('n', 'Rafael tinha vindo com vocês e se adiantou sozinho.', (s) => s.f.rafael_no_coletivo), L('n', 'Rafael tinha vindo a mando de Vinícius, para buscar o pendrive depois.', (s) => !s.f.rafael_no_coletivo)),
     P('corredor', 'vinicius:bravo@0.3 rafael:preocupado@0.72', 'vinicius: Me dá cobertura. Fala que a gente estava no pátio.', 'voz: Rafael olha para Vinícius. Depois para você, no fim do corredor.'),
     ESC('5.2', 'O que você diz a Rafael?', [
@@ -201,14 +205,15 @@
     P('auditorio', 'henrique:serio', 'n: O Conselho vota pelo fim do Programa Farol. Unanimidade.', 'henrique: O que o coletivo propõe para o lugar dele?'),
     P('auditorio', 'maya:feliz@0.3 helena@0.7', 'voz: Maya se vira para o grupo. Todos olham para você.'),
     ESC('5.3', 'O que você propõe?', [
-      { txt: 'Um conselho de convivência com estudantes eleitos, professores e famílias, e formação obrigatória para professores sobre gênero e diversidade', ef: { dialogo: 2, coesao: 1 }, go: 'c13_fim' },
-      { txt: 'O coletivo independente, sem vínculo com a direção, com a biblioteca garantida para as reuniões', ef: { coesao: 2, dialogo: -1 }, go: 'c13_fim' },
-      { txt: 'As duas coisas: o coletivo segue independente e ganha uma cadeira no Conselho Escolar', ef: { coesao: 1, dialogo: 1 }, go: 'c13_fim' },
+      { txt: 'Um conselho de convivência com estudantes eleitos, professores e famílias, e formação obrigatória para professores sobre gênero e diversidade', ef: { dialogo: 2, coesao: 1 }, f: { proposta: 'conselho' }, go: 'c13_fim' },
+      { txt: 'O coletivo independente, sem vínculo com a direção, com a biblioteca garantida para as reuniões', ef: { coesao: 2, dialogo: -1 }, f: { proposta: 'coletivo' }, go: 'c13_fim' },
+      { txt: 'As duas coisas: o coletivo segue independente e ganha uma cadeira no Conselho Escolar', ef: { coesao: 1, dialogo: 1 }, f: { proposta: 'ambos' }, go: 'c13_fim' },
     ]),
   ], cap13);
 
   ST.c13_fim = Object.assign([
     P('auditorio', 'maya:feliz@0.2 luca@0.4 alex@0.6 sofia:feliz@0.8', 'n: A proposta é registrada em ata. O ano letivo termina uma semana depois.', 'loc: Três meses depois, começa outro.'),
+    FN((s) => { s.f._gravida_visivel = false; }), // nos finais, passou um ano
     FIM(),
   ], cap13);
 })();

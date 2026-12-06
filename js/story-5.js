@@ -4,19 +4,19 @@
   const { P, PB, L, SE, CAP, GO, FINAL, conf } = window.H;
   const ST = window.STORY;
   const fim = { cap: 'Um ano depois' };
-  const abertura = (titulo) => CAP('Um ano depois', titulo, 'Março do ano seguinte');
+  const abertura = (titulo) => CAP('Um ano depois', titulo, 'O ano seguinte');
 
   /* ---------- EXCELENTE ---------- */
   ST.final_excelente = Object.assign([
     abertura('A escola que mudou'),
     P('portao', '', 'voz: O mesmo ônibus amarelo. Desta vez você desce primeiro.', 'n: No portão, uma faixa feita por calouros do coletivo: "Aqui cabe todo mundo", com o desenho de Luca impresso grande.'),
-    P('mural_remendado', 'maya:feliz@0.3 calouro:feliz@0.72', 'n: O mural voltou: quadro do Conselho de Convivência, lista de direitos dos estudantes e o formulário anônimo que Helena programou no primeiro dia.', 'maya: Quatro ações por semestre. Não vinte e três. E eu divido com dois calouros.'),
+    P('mural_remendado', 'maya:feliz@0.3 calouro:feliz@0.72', L('n', 'O mural voltou: quadro do Conselho de Convivência, lista de direitos dos estudantes e o formulário anônimo que Helena programou no primeiro dia.', (s) => s.f.proposta !== 'coletivo'), L('n', 'O mural voltou: lista de direitos dos estudantes e o formulário anônimo que Helena programou no primeiro dia. A biblioteca é do coletivo, e ninguém precisa pedir licença.', (s) => s.f.proposta === 'coletivo'), 'maya: Quatro ações por semestre. Não vinte e três. E eu divido com dois calouros.'),
     P('lab', 'helena:feliz@0.3 joao:feliz@0.72', 'n: Helena vai para a mostra nacional de robótica. No pôster, a programação tem o nome dela.', 'joao: E a parte visual é minha. Eu aprendi a desenhar.'),
     P('escada', 'alex:feliz', 'n: Alex é o fotógrafo oficial da escola. O Fora do Quadro agora é assinado.', 'n: O primeiro post com nome é a foto da escada dos fundos.'),
     P('quadra', 'pedro:feliz', 'n: Pedro é capitão do time. Primeira regra escrita no vestiário:', 'pedro: Zoeira em que só um lado ri não é zoeira.'),
     P('cantina', 'sofia:feliz clara:feliz@0.8', 'n: Sofia voltou em maio. A filha fica na creche em frente à escola. A professora Clara é a madrinha.', 'sofia: Refiz o plano. Agora vai até os vinte e oito.'),
     P('biblioteca', 'luca:feliz lourdes:feliz@0.8', 'n: Luca coordena, com Dona Lourdes, um clube de quadrinhos.', L('n', 'Na parede do clube, o autorretrato dele: o menino diante do reflexo, os dois sorrindo.', (s) => s.f.luca_assumiu_publico)),
-    SE((s) => s.f.rafael_mudou, P('corredor', 'rafael:serio@0.3 alex:serio@0.72', 'n: Rafael está no conselho de convivência, como representante "de quem já fez besteira e sabe como é".', 'n: Quando alguém filma um calouro no corredor, ele e Alex aparecem juntos para pedir que apague.')),
+    SE((s) => s.f.rafael_mudou, P('corredor', 'rafael:serio@0.3 alex:serio@0.72', L('n', 'Rafael está no conselho de convivência, como representante "de quem já fez besteira e sabe como é".', (s) => s.f.proposta !== 'coletivo'), L('n', 'Rafael faz parte do coletivo, como alguém "que já fez besteira e sabe como é".', (s) => s.f.proposta === 'coletivo'), 'n: Quando alguém filma um calouro no corredor, ele e Alex aparecem juntos para pedir que apague.')),
     P('sala', 'beatriz:serio', 'n: Beatriz não voltou à coordenação. Pediu para dar aula de Português e foi a primeira a fazer a formação sobre gênero e diversidade.'),
     P('cantina', 'calouro:surpreso', 'voz: Na fila da cantina, um calouro deixa cair a bandeja. Antes que alguém ria, três pessoas se abaixam para ajudar. Uma delas é você.', 'calouro: Valeu. Eu não conheço ninguém aqui.', 'eu: Ainda.', 'sfx: CRASH!'),
     P('patio', '', 'ref: Ninguém mudou a escola sozinho. Ela mudou porque muita gente, em muitos dias diferentes, resolveu não olhar para o celular quando alguma coisa acontecia na frente delas.'),
@@ -26,7 +26,7 @@
   /* ---------- POSITIVO ---------- */
   ST.final_positivo = Object.assign([
     abertura('Uma mudança possível'),
-    P('patio', '', 'n: O Farol acabou. O mural voltou, menor.', 'n: O conselho de convivência existe, mas se reúne uma vez por bimestre. Metade dos professores não foi à formação.'),
+    P('patio', '', 'n: O Farol acabou. O mural voltou, menor.', L('n', 'O conselho de convivência existe, mas se reúne uma vez por bimestre. Metade dos professores não foi à formação.', (s) => s.f.proposta !== 'coletivo'), L('n', 'A biblioteca continua garantida para as reuniões de sexta. Mas quem se forma deixa um buraco difícil de preencher.', (s) => s.f.proposta === 'coletivo')),
     P('biblioteca', 'maya:preocupado@0.3 sofia:ironico@0.72', 'n: Maya ainda tenta fazer tudo sozinha em semana de prova.', 'sofia: Vai dormir, Maya.'),
     P('lab', 'helena:feliz', 'n: O professor Marcos agora monta as duplas por sorteio. Helena ainda chega antes das sete, mas porque gosta.'),
     P('corredor', 'alex', 'n: Alex publica com o próprio nome. Às vezes alguém ainda assobia a música no corredor. Menos.'),
@@ -48,7 +48,7 @@
     SE((s) => !s.f.sofia_permanece, PB('telao', 'DIREITOS DA ESTUDANTE GESTANTE', 'sofia:serio', 'n: Em dezembro, Sofia volta ao festival como convidada para falar sobre o direito das estudantes gestantes.', 'n: A plateia é maior que a do ano anterior.')),
     SE((s) => s.f.luca_exposto, P('biblioteca', 'luca:triste alex@0.8', 'n: Luca continua indo às reuniões, mas pediu para não aparecer em fotos. Trocou o turno da biblioteca para o fim da tarde.', 'n: Alex desenha com ele às vezes, em silêncio.')),
     SE((s) => s.f.luca_exposto, P('biblioteca', 'luca:serio', 'luca: É o quebra-cabeça de março. A peça do meio eu pintei de preto.', 'luca: Ainda não sei o que vai ali. Mas é meu espaço.')),
-    SE((s) => s.v.dialogo < 4, P('coordenacao', 'henrique:serio', 'n: O conselho de convivência foi aprovado no papel e nunca se reuniu. O coletivo segue sozinho, como no começo, só que com mais gente.')),
+    SE((s) => s.v.dialogo < 4, P('coordenacao', 'henrique:serio', L('n', 'O conselho de convivência foi aprovado no papel e nunca se reuniu. O coletivo segue sozinho, como no começo, só que com mais gente.', (s) => s.f.proposta !== 'coletivo'), L('n', 'A direção nunca respondeu ao coletivo. A biblioteca está garantida, mas o coletivo segue sozinho, como no começo, só que com mais gente.', (s) => s.f.proposta === 'coletivo'))),
     P('biblioteca', 'maya:serio', 'maya: Foi o pior ano da minha vida. E o mais importante.', 'n: Ela aprendeu a delegar porque não teve escolha.'),
     P('auditorio', 'helena:feliz', 'n: Helena ganhou a mostra regional. No discurso, agradeceu "às meninas que levantaram a mão na reunião de abril".'),
     P('quadra', 'pedro:feliz@0.3 alex:feliz@0.72', 'n: Pedro e Alex viraram amigos. Pedro aprendeu a coreografia de maio, só para provar que não tem nada de engraçado nela.', 'alex: Você dança muito mal.'),
@@ -86,6 +86,7 @@
     SE((s) => s.f.sofia_permanece, P('cantina', 'sofia:triste', 'n: Sofia voltou em maio. Senta sozinha na cantina, como a menina que ela acompanhou no primeiro dia de aula.')),
     P('biblioteca', 'luca:triste', 'n: Luca usa o casaco fechado até o pescoço, mesmo no calor.'),
     P('biblioteca', 'luca:neutro', 'voz: Você passa em frente à biblioteca. No vidro, seu reflexo. Atrás dele, Luca arrumando livros.', 'n: Um aceno discreto de cada lado, como no primeiro dia.'),
+    P('biblioteca', 'luca', 'n: Luca ainda desenha. O quebra-cabeça de março tem agora uma peça nova no meio, que ele não mostra a ninguém. A escolha de mostrar ou não continua sendo dele.'),
     P('vazio', '', 'ref: Ninguém fez nada de muito errado. Esse era o problema. Quase ninguém fez nada.'),
     FINAL('negativo'),
   ], fim);
@@ -97,6 +98,7 @@
     P('coordenacao', 'henrique:serio', 'n: O Conselho encerrou o Farol, mas proibiu "grupos estudantis temáticos" sem autorização da direção.', 'n: O coletivo não pediu autorização.'),
     P('onibus', 'luca:triste', 'n: Luca pediu transferência em dezembro. A escola nova fica a quarenta minutos de ônibus.', 'n: Na biblioteca, deixou um desenho para Dona Lourdes: o quebra-cabeça de março, sem nenhuma peça.'),
     SE((s) => conf(s, 'luca') >= 1, P('onibus', 'luca:serio', 'luca: Não foi culpa sua. Mas eu queria que alguém tivesse corrido.', 'luca: Na escola nova eu sou só o Luca. Ainda.')),
+    SE((s) => conf(s, 'luca') < 1, P('onibus', 'luca:serio', 'n: Na escola nova, Luca recomeçou com o nome que escolheu e o caderno de sempre. O que contar, e para quem, agora é só dele.')),
     P('quarto', 'maya:triste', 'n: Maya se afastou de todo mundo. No fim do ano, escreveu no blog de Alex:', 'maya: Eu achei que coragem era fazer tudo. Era pedir ajuda antes.'),
     SE((s) => s.f.sofia_permanece, P('sala', 'sofia:serio', 'n: Sofia voltou em maio e ouviu de um professor: "Pelo menos você não desistiu."', 'n: Ela não soube se aquilo era elogio.')),
     SE((s) => !s.f.sofia_permanece, P('quarto', 'sofia:triste', 'n: Sofia está no noturno de outra cidade, perto da avó.')),
