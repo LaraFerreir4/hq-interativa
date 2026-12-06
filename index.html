@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>O Ano em que Aprendemos a Ver | HQ interativa</title>
+  <meta name="description" content="HQ interativa sobre gênero, diversidade e participação estudantil. Suas escolhas mudam a história e levam a seis finais diferentes.">
+  <meta name="theme-color" content="#23264A">
+  <link rel="icon" href="assets/icone.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Comic+Neue:ital,wght@0,400;0,700;1,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="pular" href="#principal">Pular para a HQ</a>
+
+  <!-- CAPA -->
+  <main id="principal">
+    <section id="capa" class="capa" aria-labelledby="titulo">
+      <div class="capa-papel">
+        <p class="selo">Coletivo Pertencer apresenta</p>
+        <h1 id="titulo"><span>O ano em que</span> <span>aprendemos</span> <span>a ver</span></h1>
+        <p class="sinopse">Primeiro dia de aula numa escola nova. Sete colegas, um ano letivo e uma pergunta escrita no quadro: o que a escola não vê? Você decide quando falar, quando ajudar e quando ficar em silêncio. Cada escolha muda a história.</p>
+        <div class="elenco" id="elenco" aria-label="Personagens principais"></div>
+        <div class="acoes-capa">
+          <button type="button" class="btn" id="comecar">Começar a ler</button>
+          <button type="button" class="btn sec" id="continuar" hidden>Continuar de onde parei</button>
+          <button type="button" class="btn link" data-abrir="galeria">Finais encontrados</button>
+        </div>
+        <p class="aviso">Indicada para 14 anos ou mais. Aborda preconceito de gênero, identidade trans, gravidez na adolescência e exposição nas redes. Tempo de leitura: cerca de 40 minutos por percurso.</p>
+        <p class="panfleto-capa">Toda mudança começa quando alguém decide não ficar em silêncio.</p>
+      </div>
+    </section>
+
+    <!-- LEITOR -->
+    <section id="leitor" class="leitor" hidden aria-label="Leitura da HQ">
+      <header class="barra">
+        <button type="button" class="icone" id="btn-capa" aria-label="Voltar para a capa">Capa</button>
+        <p class="contexto" id="contexto"></p>
+        <button type="button" class="icone" id="btn-reiniciar" aria-label="Recomeçar a história">Recomeçar</button>
+        <div class="progresso" id="progresso" role="presentation"></div>
+      </header>
+
+      <div class="palco">
+        <div class="pagina" id="pagina" hidden></div>
+        <div class="cartao" id="cartao" hidden></div>
+        <div class="escolha" id="escolha" hidden></div>
+      </div>
+
+      <nav class="controles" aria-label="Navegação">
+        <button type="button" class="btn sec" id="voltar">Voltar</button>
+        <button type="button" class="btn" id="avancar">Continuar</button>
+      </nav>
+      <p class="dica">Toque no quadro, use a seta para a direita ou a barra de espaço para continuar. Nas escolhas, use os números 1 a 7.</p>
+    </section>
+  </main>
+
+  <!-- GALERIA DE FINAIS -->
+  <dialog id="galeria" class="galeria" aria-labelledby="gal-tit">
+    <h2 id="gal-tit">Finais encontrados</h2>
+    <p>Cada final depende do que você fez ao longo do ano. Volte ao início e tente outros caminhos.</p>
+    <ul class="lista"></ul>
+    <button type="button" class="btn" data-fechar>Fechar</button>
+  </dialog>
+
+  <div id="debug" class="debug" hidden></div>
+  <div id="anuncio" class="sr" aria-live="polite"></div>
+
+  <noscript><p class="noscript">Esta HQ precisa de JavaScript ativado no navegador.</p></noscript>
+
+  <script src="js/cenarios.js"></script>
+  <script src="js/art.js"></script>
+  <script src="js/story-1.js"></script>
+  <script src="js/story-2.js"></script>
+  <script src="js/story-3.js"></script>
+  <script src="js/story-4.js"></script>
+  <script src="js/story-5.js"></script>
+  <script src="js/engine.js"></script>
+</body>
+</html>
